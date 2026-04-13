@@ -1,11 +1,13 @@
-// router.tsx lol
-import { createBrowserRouter } from "react-router-dom";
+// router.tsx — shared route definitions for client + server
+import type { RouteObject } from "react-router-dom";
 import Root from "./pages/Roots";
 import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 
-export const router = createBrowserRouter([
+// Route definitions shared between client (createBrowserRouter)
+// and server (createStaticHandler / createStaticRouter)
+export const routes: RouteObject[] = [
   {
     path: "/",
     element: <Root />,
@@ -22,10 +24,6 @@ export const router = createBrowserRouter([
         path: "blog/:id",
         element: <BlogPost />,
       },
-      {
-        path: "blog",
-        element: <Blog />,
-      },
     ],
   },
-]);
+];

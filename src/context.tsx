@@ -12,14 +12,14 @@ interface ThemeContextType {
   setIsDark: (isDark: boolean) => void;
 }
 
-export const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined
-);
+export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
+    // `document` is only available on the client — this effect never
+    // runs during server-side rendering, so it's safe without a guard.
     const body = document.querySelector("body");
     if (isDark) {
       body?.classList.remove("light");
