@@ -1,4 +1,4 @@
-// router.tsx
+// router.tsx lol
 import { createBrowserRouter } from "react-router-dom";
 import Root from "./pages/Roots";
 import Home from "./pages/Home";
