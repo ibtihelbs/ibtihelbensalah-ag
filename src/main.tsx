@@ -1,11 +1,15 @@
+// src/main.tsx — SSR hydration entry (replaces the old createRoot version)
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { RouterProvider } from "react-router-dom";
+import { hydrateRoot } from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./index.css";
-import { router } from "./router";
+import { routes } from "./router";
 
-createRoot(document.getElementById("root")!).render(
+const router = createBrowserRouter(routes);
+
+hydrateRoot(
+  document.getElementById("root")!,
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>
+  </StrictMode>,
 );
